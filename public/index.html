@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClothBlox - AI-Powered Roblox Item Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1>🎨 ClothBlox</h1>
+                <p class="tagline">AI-Powered Roblox Creator</p>
+            </div>
+            <div class="navbar-links" id="navLinks">
+                <a href="#" onclick="logout()">Logout</a>
+            </div>
+        </nav>
+
+        <div id="authContainer" class="auth-container">
+            <div class="auth-box">
+                <h2 id="authTitle">Login to ClothBlox</h2>
+                <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group" id="emailGroup" style="display:none;">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <div class="form-group" id="confirmPasswordGroup" style="display:none;">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" onclick="toggleAuthMode()">Sign Up</a></p>
+                </form>
+                <div id="authMessage" class="message"></div>
+            </div>
+        </div>
+
+        <div id="dashboardContainer" style="display:none;" class="dashboard">
+            <div class="sidebar">
+                <button class="sidebar-btn active" onclick="switchTab('generate')">✨ Generate Item</button>
+                <button class="sidebar-btn" onclick="switchTab('items')">📦 My Items</button>
+                <button class="sidebar-btn" onclick="switchTab('published')">🚀 Published</button>
+                <button class="sidebar-btn" onclick="switchTab('profile')">👤 Profile</button>
+            </div>
+
+            <div class="main-content">
+                <!-- Generate Tab -->
+                <div id="generateTab" class="tab-content active">
+                    <h2>Generate New Item</h2>
+                    <div class="generator-form">
+                        <div class="form-group">
+                            <label for="itemType">Item Type</label>
+                            <select id="itemType">
+                                <option value="shirt">Shirt</option>
+                                <option value="pants">Pants</option>
+                                <option value="jacket">Jacket</option>
+                                <option value="hat">Hat</option>
+                                <option value="accessory">Accessory</option>
+                                <option value="shoes">Shoes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prompt">Describe Your Item</label>
+                            <textarea id="prompt" placeholder="E.g., A futuristic neon jacket with glowing lines and cyberpunk style..." rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="imageUpload">Upload Reference Image (Optional)</label>
+                            <input type="file" id="imageUpload" accept="image/*">
+                            <img id="imagePreview" style="max-width: 200px; margin-top: 10px;">
+                        </div>
+                        <button class="btn btn-primary" onclick="generateItem()">🎨 Generate with AI</button>
+                        <div id="generationMessage" class="message"></div>
+                    </div>
+                </div>
+
+                <!-- Items Tab -->
+                <div id="itemsTab" class="tab-content">
+                    <h2>My Generated Items</h2>
+                    <div id="itemsList" class="items-grid"></div>
+                </div>
+
+                <!-- Published Tab -->
+                <div id="publishedTab" class="tab-content">
+                    <h2>Published to Roblox</h2>
+                    <div id="publishedList" class="items-grid"></div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div id="profileTab" class="tab-content">
+                    <h2>Your Profile</h2>
+                    <div id="profileInfo" class="profile-card"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
